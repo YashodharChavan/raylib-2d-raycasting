@@ -74,7 +74,7 @@ const isPointValid = function (screen, point, obstacles) {
 const getRayEndpoints = function ({ screen, origin, obstacles }) {
     const endpoints = [];
 
-    for (let degree = 0; degree < 360; degree += 5) {
+    for (let degree = 0; degree < 360; degree++) {
         const endPoint = { ...origin };
 
         while (isPointValid(screen, endPoint, obstacles)) {
@@ -95,12 +95,16 @@ const drawObstacles = function ({ obstacles }) {
 };
 
 const drawOrigin = function ({ origin }) {
-    r.DrawCircleV(origin, 10, r.RED);
+    r.DrawCircleV(origin, 10, r.WHITE);
 };
 
 const visualizeEndpoints = function ({ origin, endpoints }) {
-    for (const endpoint of endpoints) {
-        r.DrawLineV(origin, endpoint, r.WHITE);
+    for (let i =0; i<endpoints.length; i++) {
+        const current = endpoints[i];
+        const next = endpoints[(i+1) % endpoints.length]
+
+        r.DrawTriangle(current, origin, next, r.WHITE);
+        // r.DrawLineV(origin, endpoints[i], r.WHITE);
     }
 };
 
