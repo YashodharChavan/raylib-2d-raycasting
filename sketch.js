@@ -1,7 +1,7 @@
 const r = require("raylib");
 const g = require("./geometry");
 
-function setup() {
+const setup = () => {
     const world = {
         screen: {
             width: 500,
@@ -17,9 +17,9 @@ function setup() {
     r.SetTargetFPS(60);
 
     return world;
-}
+};
 
-const intializeObstacles = function () {
+const intializeObstacles = () => {
     return [
         // Top-left
         { x: 100, y: 80, width: 80, height: 30 },
@@ -45,11 +45,11 @@ const intializeObstacles = function () {
     ];
 };
 
-function isRunning() {
+const isRunning = () => {
     return !r.WindowShouldClose();
-}
+};
 
-const isPointInsideObstacle = function (point, obstacle) {
+const isPointInsideObstacle = (point, obstacle) => {
     return (
         point.y >= obstacle.y &&
         point.y < obstacle.y + obstacle.height &&
@@ -58,7 +58,7 @@ const isPointInsideObstacle = function (point, obstacle) {
     );
 };
 
-const isPointValid = function (screen, point, obstacles) {
+const isPointValid = (screen, point, obstacles) => {
     for (const obstacle of obstacles) {
         if (isPointInsideObstacle(point, obstacle)) return false;
     }
@@ -71,7 +71,7 @@ const isPointValid = function (screen, point, obstacles) {
     );
 };
 
-const getRayEndpoints = function ({ screen, origin, obstacles }) {
+const getRayEndpoints = ({ screen, origin, obstacles }) => {
     const endpoints = [];
 
     for (let degree = 0; degree < 360; degree++) {
@@ -88,27 +88,26 @@ const getRayEndpoints = function ({ screen, origin, obstacles }) {
     return endpoints;
 };
 
-const drawObstacles = function ({ obstacles }) {
-    for (const obstacle of obstacles) {
+const drawObstacles = ({ obstacles }) => {
+    obstacles.forEach((obstacle) => {
         r.DrawRectangleRec(obstacle, r.RED);
-    }
+    });
 };
 
-const drawOrigin = function ({ origin }) {
+const drawOrigin = ({ origin }) => {
     r.DrawCircleV(origin, 10, r.WHITE);
 };
 
-const visualizeEndpoints = function ({ origin, endpoints }) {
-    for (let i =0; i<endpoints.length; i++) {
+const visualizeEndpoints = ({ origin, endpoints }) => {
+    for (let i = 0; i < endpoints.length; i++) {
         const current = endpoints[i];
-        const next = endpoints[(i+1) % endpoints.length]
+        const next = endpoints[(i + 1) % endpoints.length];
 
         r.DrawTriangle(current, origin, next, r.WHITE);
-        // r.DrawLineV(origin, endpoints[i], r.WHITE);
     }
 };
 
-function draw(world) {
+const draw = (world) => {
     r.BeginDrawing();
     r.ClearBackground(r.BLACK);
 
@@ -117,20 +116,20 @@ function draw(world) {
     visualizeEndpoints(world);
 
     r.EndDrawing();
-}
+};
 
-function update(world) {
+const update = (world) => {
     world.endpoints = getRayEndpoints(world);
     world.origin = {
         x: r.GetMouseX(),
         y: r.GetMouseY(),
     };
     // console.log(world);
-}
+};
 
-function tearDown() {
+const tearDown = () => {
     r.CloseWindow();
-}
+};
 
 module.exports = {
     setup,
